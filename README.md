@@ -65,6 +65,18 @@ to reproduce the figures reported in the paper.
 
 `generate_figures.m` loads all MATLAB result files stored in the `results` folder and generates the CDF figures reported in the paper.
 
+### Training Loss Configuration
+The training loss is controlled by two parameters, $\alpha$ and $\beta$. The parameter $\alpha$ determines the relative contribution of the power-coefficient loss and the energy-efficiency (EE) loss, whereas $\beta$ controls the contribution of the Lagrangian term used to enforce the eMBB+ rate constraint.
+
+By default, the code uses $\alpha=0$ and $\beta=1$. Therefore, only the EE loss is considered in the training objective (i.e., the power-coefficient loss is omitted), while the Lagrangian term is active. For comparison, training logs for the remaining combinations of $\alpha \in \{0,1\}$ and $\beta \in \{0,1\}$ are also available at https://doi.org/10.6084/m9.figshare.32849852.
+
+### Training Logs and Model Checkpoints
+
+The training logs and model checkpoints can be found in https://doi.org/10.6084/m9.figshare.32849852. Each item in `training_logs` corresponds to a model trained with a specific combination of $\alpha$ and $\beta$. Each folder contains:
+- Lightning checkpoint of the model's weights
+- Hyperparameter file `hparams.yaml`
+- Log file `metrics.csv` 
+
 ## Citation
 
 If you use this code in your research, please cite:
